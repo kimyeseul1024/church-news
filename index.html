@@ -298,7 +298,7 @@
       box-shadow: 0 8px 18px rgba(20, 184, 166, 0.28);
     }
 
-    /* 오픈형 캘린더 */
+    /* 오픈형 12월 캘린더 */
     .calendar-section {
       background: #ffffff;
       border: 2px solid #e2e8f0;
@@ -324,39 +324,6 @@
     .calendar-content-wrap {
       display: block;
       padding: 18px 14px;
-    }
-
-    .cal-tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .cal-tab-btn {
-      flex: 1;
-      padding: 12px;
-      border-radius: 14px;
-      border: none;
-      font-size: 16px;
-      font-weight: 900;
-      cursor: pointer;
-      background: #f1f5f9;
-      color: #64748b;
-      transition: all 0.2s;
-    }
-
-    .cal-tab-btn.active {
-      background: linear-gradient(135deg, #7c3aed, #4c1d95);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
-    }
-
-    .calendar-container {
-      display: none;
-    }
-
-    .calendar-container.active {
-      display: block;
     }
 
     .calendar-header-title {
@@ -758,7 +725,7 @@
 <body>
 
   <div class="container">
-    <div class="last-updated">마지막 업데이트: 2026. 11. 28. (토) 12:30</div>
+    <div class="last-updated">마지막 업데이트: 2026. 11. 29. (주일) 12:28</div>
     <img src="bg.jpg" alt="배너" class="top-banner">
 
     <span class="badge">✨ 초등2부 소식 전합니다!</span>
@@ -770,7 +737,8 @@
           <span class="info-sub">12/13 수료식, 수료 시 국내비전트립 참가자격 부여</span>
         </li>
         <li>• <strong>3. 성경 1독 완료한 친구들 선생님께 알려주세요.</strong></li>
-        <li>• <strong>4. 달란트시장 및 수료식:</strong> <span>12월 27일 주일</span></li>
+        <li>• <strong>4. 달란트시장:</strong> <span>12월 13일 주일</span></li>
+        <li>• <strong>5. 수료식:</strong> <span>12월 27일 주일</span></li>
       </ul>
     </div>
 
@@ -790,51 +758,119 @@
       <a href="https://vimeo.com/827276692?share=copy&fl=cl&fe=ci" target="_blank" class="btn btn-info">킹덤툰 46과</a>
     </div>
 
-    <!-- 오픈형 캘린더 -->
+    <!-- 오픈형 12월 캘린더 -->
     <div class="calendar-section">
       <div class="calendar-open-header">
-        <span>📅 11월 · 12월 초등2부 일정</span>
+        <span>🎄 12월 초등2부 일정</span>
       </div>
 
       <div id="calendarContent" class="calendar-content-wrap">
-        <div class="cal-tabs">
-          <button class="cal-tab-btn active" onclick="switchCal('nov')">🍁 11월 일정</button>
-          <button class="cal-tab-btn" onclick="switchCal('dec')">🎄 12월 일정</button>
-        </div>
+        <div class="calendar-header-title">2026년 12월 초등2부 일정</div>
+        <table class="calendar-table">
+          <thead>
+            <tr>
+              <th>주일</th><th>월~수</th><th>목</th><th>금</th><th>토</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="day-num"></span></td>
+              <td class="weekday-col"><span class="day-num" style="font-weight:normal; font-size:11px; color:#64748b;">1~2일</span></td>
+              <td><span class="day-num">3</span></td>
+              <td><span class="day-num">4</span></td>
+              <td><span class="day-num">5</span></td>
+            </tr>
+            <tr>
+              <td><span class="day-num">6</span><span class="cal-badge bg-pink">제자훈련④ · 종강</span></td>
+              <td class="weekday-col"><span class="day-num" style="font-weight:normal; font-size:11px; color:#64748b;">7~9일</span></td>
+              <td><span class="day-num">10</span></td>
+              <td><span class="day-num">11</span></td>
+              <td><span class="day-num">12</span></td>
+            </tr>
+            <tr>
+              <td><span class="day-num">13</span><span class="cal-badge bg-purple">제자훈련 수료식</span><span class="cal-badge bg-green">달란트잔치</span></td>
+              <td class="weekday-col"><span class="day-num" style="font-weight:normal; font-size:11px; color:#64748b;">14~16일</span></td>
+              <td><span class="day-num">17</span></td>
+              <td><span class="day-num">18</span></td>
+              <td><span class="day-num">19</span></td>
+            </tr>
+            <tr>
+              <td><span class="day-num">20</span></td>
+              <td class="weekday-col"><span class="day-num" style="font-weight:normal; font-size:11px; color:#64748b;">21~23일</span></td>
+              <td><span class="day-num">24</span><span class="cal-badge bg-pink">성탄저녁송</span></td>
+              <td><span class="day-num">25</span><span class="cal-badge bg-red">성탄감사예배</span></td>
+              <td><span class="day-num">26</span></td>
+            </tr>
+            <tr>
+              <td><span class="day-num">27</span><span class="cal-badge bg-purple">수료식</span></td>
+              <td class="weekday-col"><span class="day-num" style="font-weight:normal; font-size:11px; color:#64748b;">28~30일</span></td>
+              <td><span class="day-num">31</span></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
 
-        <!-- 11월 캘린더 -->
-        <div id="calNov" class="calendar-container active">
-          <div class="calendar-header-title">2026년 11월 초등2부 일정</div>
-          <table class="calendar-table">
-            <thead>
-              <tr>
-                <th>주일</th><th>월~목</th><th>금</th><th>토</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="day-num">1</span></td>
-                <td class="weekday-col"><span class="day-num" style="font-weight:normal; font-size:11px; color:#64748b;">2~5일</span></td>
-                <td><span class="day-num">6</span></td>
-                <td><span class="day-num">7</span><span class="cal-badge bg-purple">MZ 전도(1차)</span></td>
-              </tr>
-              <tr>
-                <td><span class="day-num">8</span><span class="cal-badge bg-pink">제자훈련①</span></td>
-                <td class="weekday-col"><span class="day-num" style="font-weight:normal; font-size:11px; color:#64748b;">9~12일</span></td>
-                <td><span class="day-num">13</span></td>
-                <td><span class="day-num">14</span><span class="cal-badge bg-purple">MZ 전도(2차)</span></td>
-              </tr>
-              <tr>
-                <td><span class="day-num">15</span><span class="cal-badge bg-yellow">어와나</span></td>
-                <td class="weekday-col"><span class="day-num" style="font-weight:normal; font-size:11px; color:#64748b;">16~19일</span></td>
-                <td><span class="day-num">20</span></td>
-                <td><span class="day-num">21</span><span class="cal-badge bg-green">전라어린이대회</span></td>
-              </tr>
-              <tr>
-                <td><span class="day-num">22</span><span class="cal-badge bg-pink">제자훈련②</span></td>
-                <td class="weekday-col"><span class="day-num" style="font-weight:normal; font-size:11px; color:#64748b;">23~26일</span></td>
-                <td><span class="day-num">27</span></td>
-                <td><span class="day-num">28</span></td>
-              </tr>
-              <tr>
-                <td><span class="day
+        <div class="schedule-summary">
+          <div class="schedule-summary-title">📌 12월 주요 일정 요약</div>
+          <div class="schedule-row"><span class="s-date">~ 12/6 (주)</span><span class="s-desc">하반기 제자훈련 종료 (4회차 · 종강)</span></div>
+          <div class="schedule-row"><span class="s-date">12/13 (주)</span><span class="s-desc">제자훈련 수료식 · 달란트시장</span></div>
+          <div class="schedule-row"><span class="s-date">12/24 (목)</span><span class="s-desc">성탄저녁송</span></div>
+          <div class="schedule-row"><span class="s-date">12/25 (금)</span><span class="s-desc">성탄감사예배 (오전 11:00)</span></div>
+          <div class="schedule-row"><span class="s-date">12/27 (주)</span><span class="s-desc">수료식</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="checklist">
+      <h3>✅ 이번 주 미션 체크리스트</h3>
+      <label><input type="checkbox"> <span>성경책 챙기기</span></label>
+      <label><input type="checkbox"> <span>헌금 준비하기</span></label>
+      <label><input type="checkbox"> <span>성경읽기 (5장 이상, 초등2부 기간 1독 기준 6장 이상)</span></label>
+      <label><input type="checkbox"> <span>성경암송</span></label>
+    </div>
+
+    <!-- 컴팩트 4열 한 줄 찬양율동 영상보기 -->
+    <div class="praise-section">
+      <div class="praise-header">
+        <span class="praise-title">찬양율동 영상보기</span>
+        <span class="praise-subtitle">함께 찬양해요</span>
+      </div>
+      <div class="praise-grid">
+        <a href="https://youtu.be/GQsdBOODC-Y?si=3wAsm3aJyMGByj2T" target="_blank" class="praise-card" title="01 함께 세워가요">
+          <div class="praise-thumb-wrap">
+            <img src="https://img.youtube.com/vi/GQsdBOODC-Y/hqdefault.jpg" alt="01 함께 세워가요" loading="lazy">
+            <span class="praise-play-badge" aria-hidden="true"></span>
+          </div>
+          <div class="praise-caption">01 함께 세워가요</div>
+        </a>
+
+        <a href="https://youtu.be/o0EPjBekqQ8?si=2-AKcnM_t5nmv0ES" target="_blank" class="praise-card" title="05 우리들은 하나잖아">
+          <div class="praise-thumb-wrap">
+            <img src="https://img.youtube.com/vi/o0EPjBekqQ8/hqdefault.jpg" alt="05 우리들은 하나잖아" loading="lazy">
+            <span class="praise-play-badge" aria-hidden="true"></span>
+          </div>
+          <div class="praise-caption">05 우리들은 하나잖아</div>
+        </a>
+
+        <a href="https://youtu.be/VrByG5DmdYI?si=nQ2Wb8X_pigdYn8N" target="_blank" class="praise-card" title="13 하나님이 세상을 사랑하사">
+          <div class="praise-thumb-wrap">
+            <img src="https://img.youtube.com/vi/VrByG5DmdYI/hqdefault.jpg" alt="13 하나님이 세상을 사랑하사" loading="lazy">
+            <span class="praise-play-badge" aria-hidden="true"></span>
+          </div>
+          <div class="praise-caption">13 하나님이 세상을 사랑하사</div>
+        </a>
+
+        <a href="https://youtu.be/dpSjUpR3m5Y?si=2hOVy-j4aGJXwmhv" target="_blank" class="praise-card" title="18 내 안에 예수님 계시네">
+          <div class="praise-thumb-wrap">
+            <img src="https://img.youtube.com/vi/dpSjUpR3m5Y/hqdefault.jpg" alt="18 내 안에 예수님 계시네" loading="lazy">
+            <span class="praise-play-badge" aria-hidden="true"></span>
+          </div>
+          <div class="praise-caption">18 내 안에 예수님 계시네</div>
+        </a>
+      </div>
+    </div>
+
+    <a href="https://www.youtube.com/live/4--rLJtcWbk?si=vcHoFxtYc6g-XOFP" target="_blank" class="btn btn-live">🔴 온라인 예배 (11/29)</a>
+
+    
