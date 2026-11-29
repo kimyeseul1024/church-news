@@ -702,7 +702,7 @@
 <body>
 
   <div class="container">
-    <div class="last-updated">마지막 업데이트: 2026. 11. 29. (주일) 12:30</div>
+    <div class="last-updated">마지막 업데이트: 2026. 11. 29. (주일) 17:14</div>
     <img src="bg.jpg" alt="배너" class="top-banner">
 
     <span class="badge">✨ 초등2부 소식 전합니다!</span>
@@ -936,6 +936,7 @@
   </div>
 
   <script>
+    // 대표기도 순서: 해당 주일 오전 9시 40분(09:40)이 지나면 다음 차례로 자동 전환
     const prayerData = [
       { dateStr: '2026-11-22', label: '11/22', name: '이준우 친구' },
       { dateStr: '2026-11-29', label: '11/29', name: '5-3 김소율 친구' },
@@ -943,20 +944,21 @@
       { dateStr: '2026-12-13', label: '12/13', name: '5-3 서하율 친구' }
     ];
 
+    function hasPassedPrayerCutoff(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const cutoff = new Date(y, m - 1, d, 9, 40, 0, 0);
+      return new Date() >= cutoff;
+    }
+
     function renderPrayerList() {
       const container = document.getElementById('prayerList');
       if (!container) return;
-
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
       const pastItems = [];
       const upcomingItems = [];
 
       prayerData.forEach(item => {
-        const [y, m, d] = item.dateStr.split('-').map(Number);
-        const itemDate = new Date(y, m - 1, d);
-        if (itemDate < today) {
+        if (hasPassedPrayerCutoff(item.dateStr)) {
           pastItems.push(item);
         } else {
           upcomingItems.push(item);
