@@ -29,15 +29,56 @@
       justify-content: center;
       align-items: flex-start;
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 크리스마스 눈송이 레이어 (터치·클릭 방해 없음) */
+    .snow-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: #ffffff;
+      text-shadow: 0 0 6px rgba(124, 58, 237, 0.25), 0 1px 3px rgba(236, 72, 153, 0.25);
+      user-select: none;
+      animation-name: snowFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snowFall {
+      0% {
+        transform: translateY(-20px) translateX(0px) rotate(0deg);
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateY(50vh) translateX(14px) rotate(180deg);
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(105vh) translateX(-10px) rotate(360deg);
+        opacity: 0.2;
+      }
     }
 
     .container {
+      position: relative;
+      z-index: 1;
       background: rgba(255, 255, 255, 0.94);
       max-width: 640px;
       width: 100%;
       padding: 22px 20px 30px;
       border-radius: 30px;
-      box-shadow: 0 20px 50px rgba(124, 58, 237, 0.15);
+      box-shadow: 0 20px 50px rgba(124, 58, 237, 0.15), 0 0 0 2px rgba(254, 205, 211, 0.55);
       border: 3px solid #ffffff;
     }
 
@@ -63,14 +104,15 @@
 
     .badge {
       display: inline-block;
-      background: linear-gradient(90deg, #fef08a, #bfdbfe);
+      background: linear-gradient(90deg, #fef08a 0%, #fecdd3 50%, #bfdbfe 100%);
       color: #7e22ce;
       font-size: 14px;
       font-weight: 900;
       padding: 8px 18px;
       border-radius: 30px;
       margin-bottom: 14px;
-      border: 1px solid #fde047;
+      border: 1px solid #fda4af;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.12);
     }
 
     .info-box {
@@ -105,8 +147,20 @@
 
     .info-sub {
       display: block;
-      margin-top: 2px;
+      margin-top: 4px;
       padding-left: 14px;
+      font-size: 14px;
+      color: #5b21b6;
+    }
+
+    .birthday-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #ddd6fe;
+      font-weight: 900;
+      color: #7e22ce;
+      word-break: keep-all;
+      line-height: 1.5;
     }
 
     /* 대표기도 순서 */
@@ -287,12 +341,12 @@
 
     .calendar-open-header {
       width: 100%;
-      background: linear-gradient(90deg, #f5f3ff 0%, #eff6ff 50%, #fdf2f8 100%);
+      background: linear-gradient(90deg, #fef2f2 0%, #f5f3ff 50%, #ecfdf5 100%);
       padding: 15px 20px;
       font-size: 16px;
       font-weight: 900;
       color: #4c1d95;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid #fecdd3;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -701,21 +755,28 @@
 </head>
 <body>
 
+  <!-- 크리스마스 눈송이 레이어 -->
+  <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
+
   <div class="container">
-    <div class="last-updated">마지막 업데이트: 2026. 12. 01. (화) 22:21</div>
+    <div class="last-updated">마지막 업데이트: 2026. 12. 05. (토) 12:30</div>
     <img src="bg.jpg" alt="배너" class="top-banner">
 
-    <span class="badge">✨ 초등2부 소식 전합니다!</span>
+    <span class="badge">🎄 초등2부 소식 전합니다! ✨</span>
     <div class="info-box">
       <ul>
+        <li>• <strong>12/6:</strong> <span>제자훈련 종강</span></li>
+        <li>• <strong>12/13:</strong> <span>제자훈련 수료식 · 달란트잔치</span></li>
+        <li>• <strong>12/20:</strong> <span>6학년 중등부 예배(담임선생님과)</span></li>
+        <li>• <strong>12/27:</strong> <span>2026년 수료식</span></li>
         <li>
-          • <strong>1. 하반기 제자훈련:</strong> <span>~12/6(주일)까지 진행</span>
-          <span class="info-sub">12/13 수료식, 수료 시 국내비전트립 참가자격 부여</span>
+          • <strong>성탄저녁SONG 참여자 모집</strong>
+          <span class="info-sub">일시: 2026.12.24 저녁 7–9시</span>
+          <span class="info-sub">대상: 초등2부 교사, 학생 누구나</span>
+          <span class="info-sub">신청기한: 12/20(주일) 오후 5시까지</span>
         </li>
-        <li>• <strong>2. 성경 1독 완료한 친구들 선생님께 알려주세요.</strong></li>
-        <li>• <strong>3. 달란트시장:</strong> <span>12월 13일 주일</span></li>
-        <li>• <strong>4. 수료식:</strong> <span>12월 27일 주일</span></li>
       </ul>
+      <div class="birthday-note">🎂 12월에 태어난 선생님과 친구들, 생일을 진심으로 축하합니다.</div>
     </div>
 
     <!-- 대표기도 순서 -->
@@ -730,7 +791,7 @@
       <button class="btn btn-secondary" onclick="openModal('quizModal')">복습퀴즈 확인</button>
       <button class="btn btn-toon" onclick="openModal('toonModal')">성경카툰보기</button>
       <button class="btn btn-home" onclick="openModal('homeModal')">가정에서 이뤄지는 하나님 나라</button>
-      <a href="https://vimeo.com/827276692?share=copy&fl=cl&fe=ci" target="_blank" class="btn btn-info">킹덤툰 46과</a>
+      <a id="kingdomToonBtn" href="https://vimeo.com/827276579" target="_blank" class="btn btn-info">킹덤툰 44과</a>
     </div>
 
     <!-- 오픈형 12월 캘린더 -->
@@ -901,8 +962,7 @@
         <strong>✏️ 복습 퀴즈</strong>
         <button class="close-btn" onclick="closeModal('quizModal')">닫기 ✕</button>
       </div>
-      <img src="quiz01.png" alt="퀴즈 1">
-      <img src="quiz02.png" alt="퀴즈 2">
+      <div id="quizImages"></div>
     </div>
   </div>
 
@@ -934,12 +994,100 @@
   </div>
 
   <script>
+    // 크리스마스 눈송이 생성 (모바일 배터리·성능 부담 최소화 위해 18개만 생성)
+    (function createSnowflakes() {
+      const layer = document.getElementById('snowLayer');
+      if (!layer) return;
+
+      const glyphs = ['❄', '❅', '✦'];
+      const count = 18;
+
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = glyphs[i % glyphs.length];
+        flake.style.left = `${(i * 5.6 + (i % 3) * 2) % 98}%`;
+        flake.style.fontSize = `${11 + (i % 4) * 3}px`;
+        flake.style.animationDuration = `${7 + (i % 5) * 2.2}s`;
+        flake.style.animationDelay = `-${(i * 1.1) % 8}s`;
+        layer.appendChild(flake);
+      }
+    })();
+
+    // 복습 퀴즈: 해당 날짜 오전 10시(10:00)가 지나면 다음 순서 퀴즈로 자동 전환
+    const quizData = [
+      {
+        dateStr: '2026-12-06',
+        images: [
+          { src: 'quiz-20261206-1.png', alt: '12/6 복습 퀴즈 1' },
+          { src: 'quiz-20261206-2.png', alt: '12/6 복습 퀴즈 2' }
+        ]
+      }
+    ];
+
+    function getActiveQuizImages() {
+      const now = new Date();
+      let activeQuiz = quizData[0];
+
+      quizData.forEach(item => {
+        const [y, m, d] = item.dateStr.split('-').map(Number);
+        const cutoff = new Date(y, m - 1, d, 10, 0, 0, 0);
+        if (now >= cutoff) {
+          activeQuiz = item;
+        }
+      });
+
+      return activeQuiz ? activeQuiz.images : [];
+    }
+
+    function renderQuizModal() {
+      const container = document.getElementById('quizImages');
+      if (!container) return;
+      const images = getActiveQuizImages();
+      container.innerHTML = images
+        .map(img => `<img src="${img.src}" alt="${img.alt}">`)
+        .join('');
+    }
+
+    renderQuizModal();
+
+    // 킹덤툰 순서: 해당 주일 당일까지 유지하고 다음 날(00:00)부터 다음 과로 전환
+    const kingdomToonData = [
+      { startDate: '2026-12-06', label: '킹덤툰 44과', url: 'https://vimeo.com/827276579' },
+      { startDate: '2026-12-13', label: '킹덤툰 47과', url: 'https://vimeo.com/827276746' },
+      { startDate: '2026-12-20', label: '킹덤툰 48과', url: 'https://vimeo.com/827276794' }
+    ];
+
+    function getActiveKingdomToon() {
+      const now = new Date();
+      let current = kingdomToonData[0];
+
+      kingdomToonData.forEach(item => {
+        const [y, m, d] = item.startDate.split('-').map(Number);
+        const nextDayStart = new Date(y, m - 1, d + 1, 0, 0, 0, 0);
+        if (now >= nextDayStart) {
+          current = item;
+        }
+      });
+
+      return current;
+    }
+
+    function renderKingdomToonButton() {
+      const btn = document.getElementById('kingdomToonBtn');
+      if (!btn) return;
+      const active = getActiveKingdomToon();
+      btn.textContent = active.label;
+      btn.href = active.url;
+    }
+
+    renderKingdomToonButton();
+
     // 대표기도 순서: 해당 주일 오전 9시 40분(09:40)이 지나면 다음 차례로 자동 전환
     const prayerData = [
-      { dateStr: '2026-11-22', label: '11/22', name: '이준우 친구' },
-      { dateStr: '2026-11-29', label: '11/29', name: '5-3 김소율 친구' },
       { dateStr: '2026-12-06', label: '12/6',  name: '5-3 김윤하 친구' },
-      { dateStr: '2026-12-13', label: '12/13', name: '5-3 서하율 친구' }
+      { dateStr: '2026-12-13', label: '12/13', name: '5-3 서하율 친구' },
+      { dateStr: '2026-12-20', label: '12/20', name: '5-3 임찬영 친구' }
     ];
 
     function hasPassedPrayerCutoff(dateStr) {
