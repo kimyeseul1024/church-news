@@ -142,6 +142,19 @@
       color: #4c1d95;
     }
 
+    .talent-top-banner {
+      margin-bottom: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #fef9c3 0%, #fce7f3 55%, #e0f2fe 100%);
+      border: 1.5px solid #f9a8d4;
+      font-weight: 900;
+      color: #831843;
+      word-break: keep-all;
+      line-height: 1.45;
+      box-shadow: 0 4px 10px rgba(236, 72, 153, 0.1);
+    }
+
     .birthday-note {
       margin-bottom: 12px;
       padding-bottom: 12px;
@@ -776,17 +789,21 @@
   <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
 
   <div class="container">
-    <div class="last-updated">마지막 업데이트: 2026. 12. 06. (일) 21:48</div>
+    <div class="last-updated">마지막 업데이트: 2026. 12. 12. (토) 12:22</div>
     <img src="bg.jpg" alt="배너" class="top-banner">
 
     <span class="badge">🎄 초등2부 소식 전합니다! ✨</span>
     <div class="info-box">
+      <div class="talent-top-banner">🎉 이번 주일은 달란트 잔치를 합니다. 🎁✨</div>
       <div class="birthday-note">🎂 12월에 태어난 선생님과 친구들, 생일을 진심으로 축하합니다.</div>
       <ul>
         <li>• <strong>12/6:</strong> <span>제자훈련 종강</span></li>
         <li>• <strong>12/13:</strong> <span>제자훈련 수료식 · 달란트잔치</span></li>
         <li>• <strong>12/20:</strong> <span>6학년 중등부 예배(담임선생님과)</span></li>
         <li>• <strong>12/27:</strong> <span>2026년 수료식</span></li>
+        <li>
+          • <strong>성경 1독 안내:</strong> <span>성경 1독 완료한 친구들은 선생님에게 알려주세요. (신약 260장 기준으로 구약 1독 인정)</span>
+        </li>
         <li>
           • <strong>성탄저녁SONG 참여자 모집</strong>
           <span class="info-sub">일시: 2026.12.24 저녁 7–9시</span>
@@ -939,18 +956,13 @@
 
       <div class="embedded-verse-card">
         <div class="embedded-verse-inner">
-          <div class="embedded-verse-text">
-            이에 예수께서 대답하여 이르시되<br>
-            여자여 네 믿음이 크도다<br>
-            네 소원대로 되리라 하시니<br>
-            그 때로부터 그의 딸이 나으니라
-          </div>
-          <span class="embedded-verse-ref">(마태복음 15장 28절)</span>
+          <div id="verseText" class="embedded-verse-text"></div>
+          <span id="verseRef" class="embedded-verse-ref"></span>
         </div>
       </div>
 
       <div style="margin-bottom: 15px;">
-        <a href="https://vimeo.com/777285219?autoplay=1&muted=1&stream_id=Y2xpcHN8NjgwNDA3NzB8aWQ6ZGVzY3xbXQ%3D%3D" target="_blank" style="display: block; width: 100%; background: linear-gradient(135deg, #38bdf8, #0284c7); color: white; padding: 14px; border-radius: 15px; text-align: center; font-size: 16px; font-weight: 900; text-decoration: none;">
+        <a id="chantVideoLink" href="https://vimeo.com/777285219" target="_blank" style="display: block; width: 100%; background: linear-gradient(135deg, #38bdf8, #0284c7); color: white; padding: 14px; border-radius: 15px; text-align: center; font-size: 16px; font-weight: 900; text-decoration: none;">
           🎵 신나는 챈트 영상 보러가기 ✨
         </a>
       </div>
@@ -1031,6 +1043,59 @@
       }
     })();
 
+    // 외울 말씀: 해당 날짜 오전 10시(10:00)가 지나면 다음 주 말씀으로 자동 전환
+    const verseData = [
+      {
+        dateStr: '2026-12-06',
+        lines: [
+          '이에 예수께서 대답하여 이르시되',
+          '여자여 네 믿음이 크도다',
+          '네 소원대로 되리라 하시니',
+          '그 때로부터 그의 딸이 나으니라'
+        ],
+        ref: '(마태복음 15장 28절)',
+        chantUrl: 'https://vimeo.com/777285219?autoplay=1&muted=1&stream_id=Y2xpcHN8NjgwNDA3NzB8aWQ6ZGVzY3xbXQ%3D%3D'
+      },
+      {
+        dateStr: '2026-12-13',
+        lines: [
+          '이 때부터 예수께서 비로소 전파하여 이르시되',
+          '회개하라 천국이 가까이 왔느니라 하시더라'
+        ],
+        ref: '(마태복음 4장 17절)',
+        chantUrl: 'https://vimeo.com/777285511'
+      }
+    ];
+
+    function getActiveVerse() {
+      const now = new Date();
+      let active = verseData[0];
+
+      verseData.forEach(item => {
+        const [y, m, d] = item.dateStr.split('-').map(Number);
+        const cutoff = new Date(y, m - 1, d, 10, 0, 0, 0);
+        if (now >= cutoff) {
+          active = item;
+        }
+      });
+
+      return active;
+    }
+
+    function renderVerseModal() {
+      const textEl = document.getElementById('verseText');
+      const refEl = document.getElementById('verseRef');
+      const linkEl = document.getElementById('chantVideoLink');
+      if (!textEl || !refEl || !linkEl) return;
+
+      const active = getActiveVerse();
+      textEl.innerHTML = active.lines.join('<br>');
+      refEl.textContent = active.ref;
+      linkEl.href = active.chantUrl;
+    }
+
+    renderVerseModal();
+
     // 복습 퀴즈: 해당 날짜 오전 10시(10:00)가 지나면 다음 순서 퀴즈로 자동 전환
     const quizData = [
       {
@@ -1104,7 +1169,8 @@
     const prayerData = [
       { dateStr: '2026-12-06', label: '12/6',  name: '5-3 김윤하 친구' },
       { dateStr: '2026-12-13', label: '12/13', name: '5-3 서하율 친구' },
-      { dateStr: '2026-12-20', label: '12/20', name: '5-3 임찬영 친구' }
+      { dateStr: '2026-12-20', label: '12/20', name: '5-3 임찬영 친구' },
+      { dateStr: '2026-12-27', label: '12/27', name: '4-8 이효은 친구' }
     ];
 
     function hasPassedPrayerCutoff(dateStr) {
