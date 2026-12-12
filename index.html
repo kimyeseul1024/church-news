@@ -734,7 +734,7 @@
       justify-content: center;
       align-items: center;
       padding: 20px;
-      z-index: 100;
+      z-index: 200;
     }
 
     .modal-content {
@@ -788,7 +788,7 @@
   <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
 
   <div class="container">
-    <div class="last-updated">마지막 업데이트: 2026. 12. 12. (토) 12:38</div>
+    <div class="last-updated">마지막 업데이트: 2026. 12. 12. (토) 13:24</div>
     <img src="bg.jpg" alt="배너" class="top-banner">
 
     <span class="badge">🎄 초등2부 소식 전합니다! ✨</span>
@@ -1015,8 +1015,8 @@
         <strong>🏡 가정에서 이뤄지는 하나님 나라</strong>
         <button class="close-btn" onclick="closeModal('homeModal')">닫기 ✕</button>
       </div>
-      <img src="home01.png.jpg" alt="홈레터 1">
-      <img src="home02.png.jpg" alt="홈레터 2">
+      <img src="home01.png" alt="홈레터 1">
+      <img src="home02.png" alt="홈레터 2">
     </div>
   </div>
 
@@ -1145,11 +1145,11 @@
 
     renderQuizModal();
 
-    // 킹덤툰 순서: 해당 주일 당일까지 유지하고 다음 날(00:00)부터 다음 과로 전환
+    // 킹덤툰 순서: 해당 주일 오전 9시(09:00)부터 다음 과로 전환
     const kingdomToonData = [
-      { startDate: '2026-12-06', label: '킹덤툰 44과', url: 'https://vimeo.com/827276579' },
-      { startDate: '2026-12-13', label: '킹덤툰 47과', url: 'https://vimeo.com/827276746' },
-      { startDate: '2026-12-20', label: '킹덤툰 48과', url: 'https://vimeo.com/827276794' }
+      { switchAt: new Date(2026, 11, 6, 9, 0, 0, 0),  label: '킹덤툰 44과', url: 'https://vimeo.com/827276579' },
+      { switchAt: new Date(2026, 11, 13, 9, 0, 0, 0), label: '킹덤툰 47과', url: 'https://vimeo.com/827276746' },
+      { switchAt: new Date(2026, 11, 20, 9, 0, 0, 0), label: '킹덤툰 48과', url: 'https://vimeo.com/827276794' }
     ];
 
     function getActiveKingdomToon() {
@@ -1157,9 +1157,7 @@
       let current = kingdomToonData[0];
 
       kingdomToonData.forEach(item => {
-        const [y, m, d] = item.startDate.split('-').map(Number);
-        const nextDayStart = new Date(y, m - 1, d + 1, 0, 0, 0, 0);
-        if (now >= nextDayStart) {
+        if (now >= item.switchAt) {
           current = item;
         }
       });
