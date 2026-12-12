@@ -21,24 +21,23 @@
 
     body {
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: #fefce8;
+      background-color: #14532d;
       background-image:
         repeating-linear-gradient(
           -35deg,
-          rgba(22, 163, 74, 0.14) 0px,
-          rgba(22, 163, 74, 0.14) 22px,
-          rgba(255, 251, 235, 0.72) 22px,
-          rgba(255, 251, 235, 0.72) 40px,
-          rgba(225, 29, 72, 0.13) 40px,
-          rgba(225, 29, 72, 0.13) 62px,
-          rgba(255, 251, 235, 0.72) 62px,
-          rgba(255, 251, 235, 0.72) 80px,
-          rgba(234, 179, 8, 0.18) 80px,
-          rgba(234, 179, 8, 0.18) 92px,
-          rgba(255, 251, 235, 0.72) 92px,
-          rgba(255, 251, 235, 0.72) 110px
-        ),
-        radial-gradient(circle at top center, #fffbeb 0%, #dcfce7 48%, #ffe4e6 100%);
+          rgba(21, 128, 61, 0.78) 0px,
+          rgba(21, 128, 61, 0.78) 24px,
+          rgba(255, 251, 235, 0.92) 24px,
+          rgba(255, 251, 235, 0.92) 40px,
+          rgba(220, 38, 38, 0.78) 40px,
+          rgba(220, 38, 38, 0.78) 64px,
+          rgba(255, 251, 235, 0.92) 64px,
+          rgba(255, 251, 235, 0.92) 80px,
+          rgba(234, 179, 8, 0.85) 80px,
+          rgba(234, 179, 8, 0.85) 94px,
+          rgba(255, 251, 235, 0.92) 94px,
+          rgba(255, 251, 235, 0.92) 110px
+        );
       background-attachment: fixed;
       color: #4a044e;
       padding: 32px 14px;
@@ -90,12 +89,12 @@
     .container {
       position: relative;
       z-index: 1;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       max-width: 640px;
       width: 100%;
       padding: 22px 20px 30px;
       border-radius: 30px;
-      box-shadow: 0 20px 50px rgba(21, 128, 61, 0.16), 0 0 0 2px rgba(250, 204, 21, 0.55);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28), 0 0 0 3px rgba(250, 204, 21, 0.75);
       border: 3px solid #ffffff;
     }
 
@@ -789,7 +788,7 @@
   <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
 
   <div class="container">
-    <div class="last-updated">마지막 업데이트: 2026. 12. 12. (토) 12:22</div>
+    <div class="last-updated">마지막 업데이트: 2026. 12. 12. (토) 12:38</div>
     <img src="bg.jpg" alt="배너" class="top-banner">
 
     <span class="badge">🎄 초등2부 소식 전합니다! ✨</span>
@@ -797,7 +796,6 @@
       <div class="talent-top-banner">🎉 이번 주일은 달란트 잔치를 합니다. 🎁✨</div>
       <div class="birthday-note">🎂 12월에 태어난 선생님과 친구들, 생일을 진심으로 축하합니다.</div>
       <ul>
-        <li>• <strong>12/6:</strong> <span>제자훈련 종강</span></li>
         <li>• <strong>12/13:</strong> <span>제자훈련 수료식 · 달란트잔치</span></li>
         <li>• <strong>12/20:</strong> <span>6학년 중등부 예배(담임선생님과)</span></li>
         <li>• <strong>12/27:</strong> <span>2026년 수료식</span></li>
@@ -1043,10 +1041,10 @@
       }
     })();
 
-    // 외울 말씀: 해당 날짜 오전 10시(10:00)가 지나면 다음 주 말씀으로 자동 전환
+    // 외울 말씀: 전환 시각(12/13 오전 11:00) 이후 12/20 말씀으로 자동 전환
     const verseData = [
       {
-        dateStr: '2026-12-06',
+        switchAt: new Date(2026, 11, 6, 10, 0, 0, 0),
         lines: [
           '이에 예수께서 대답하여 이르시되',
           '여자여 네 믿음이 크도다',
@@ -1057,12 +1055,21 @@
         chantUrl: 'https://vimeo.com/777285219?autoplay=1&muted=1&stream_id=Y2xpcHN8NjgwNDA3NzB8aWQ6ZGVzY3xbXQ%3D%3D'
       },
       {
-        dateStr: '2026-12-13',
+        switchAt: new Date(2026, 11, 6, 10, 0, 0, 0),
         lines: [
           '이 때부터 예수께서 비로소 전파하여 이르시되',
           '회개하라 천국이 가까이 왔느니라 하시더라'
         ],
         ref: '(마태복음 4장 17절)',
+        chantUrl: 'https://vimeo.com/777285511'
+      },
+      {
+        switchAt: new Date(2026, 11, 13, 11, 0, 0, 0),
+        lines: [
+          '내가 진실로 너희에게 이르노니 누구든지 하나님의 나라를',
+          '어린 아이와 같이 받들지 않는 자는 결단코 그 곳에 들어가지 못하리라 하시고'
+        ],
+        ref: '(마가복음 10장 15절)',
         chantUrl: 'https://vimeo.com/777285511'
       }
     ];
@@ -1072,9 +1079,7 @@
       let active = verseData[0];
 
       verseData.forEach(item => {
-        const [y, m, d] = item.dateStr.split('-').map(Number);
-        const cutoff = new Date(y, m - 1, d, 10, 0, 0, 0);
-        if (now >= cutoff) {
+        if (now >= item.switchAt) {
           active = item;
         }
       });
@@ -1099,10 +1104,17 @@
     // 복습 퀴즈: 해당 날짜 오전 10시(10:00)가 지나면 다음 순서 퀴즈로 자동 전환
     const quizData = [
       {
-        dateStr: '2026-12-06',
+        dateStr: '2026-12-13',
         images: [
-          { src: 'quiz-20261206-1.png', alt: '12/6 복습 퀴즈 1' },
-          { src: 'quiz-20261206-2.png', alt: '12/6 복습 퀴즈 2' }
+          { src: 'quiz-20261213-1.png', alt: '12/13 복습 퀴즈 1' },
+          { src: 'quiz-20261213-2.png', alt: '12/13 복습 퀴즈 2' }
+        ]
+      },
+      {
+        dateStr: '2026-12-20',
+        images: [
+          { src: 'quiz-20261220-1.png', alt: '12/20 복습 퀴즈 1' },
+          { src: 'quiz-20261220-2.png', alt: '12/20 복습 퀴즈 2' }
         ]
       }
     ];
