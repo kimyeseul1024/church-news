@@ -131,90 +131,23 @@
       box-shadow: 0 4px 12px rgba(244, 63, 94, 0.12);
     }
 
-    .btn-talent-preview {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      padding: 15px 16px;
-      margin-bottom: 14px;
-      font-size: 16px;
-      font-weight: 900;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 18px;
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 55%, #8b5cf6 100%);
-      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.25);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      word-break: keep-all;
-      text-shadow: 0 1px 4px rgba(30, 27, 75, 0.28);
-    }
-
-    .btn-talent-preview:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(139, 92, 246, 0.32);
-    }
-
     .info-box {
-      background: #f5f3ff;
-      border: 2px dashed #c4b5fd;
-      padding: 18px 20px;
-      border-radius: 20px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fce7f3 50%, #ede9fe 100%);
+      border: 3px solid #f59e0b;
+      padding: 24px 20px;
+      border-radius: 24px;
       margin-bottom: 18px;
-      font-size: 15px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(217, 119, 6, 0.14);
+    }
+
+    .farewell-headline {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.55;
       color: #4c1d95;
-    }
-
-    .talent-top-banner {
-      margin-bottom: 12px;
-      padding: 11px 14px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, #fef9c3 0%, #fce7f3 55%, #e0f2fe 100%);
-      border: 1.5px solid #f9a8d4;
-      font-weight: 900;
-      color: #831843;
       word-break: keep-all;
-      line-height: 1.45;
-      box-shadow: 0 4px 10px rgba(236, 72, 153, 0.1);
-    }
-
-    .birthday-note {
-      margin-bottom: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px dashed #ddd6fe;
-      font-weight: 900;
-      color: #7e22ce;
-      word-break: keep-all;
-      line-height: 1.5;
-    }
-
-    .info-box ul {
-      list-style: none;
-    }
-
-    .info-box li {
-      margin-bottom: 10px;
-      word-break: keep-all;
-      line-height: 1.5;
-    }
-
-    .info-box li:last-child {
-      margin-bottom: 0;
-    }
-
-    .info-box strong {
-      font-weight: 900;
-      color: #6d28d9;
-      margin-right: 4px;
-    }
-
-    .info-sub {
-      display: block;
-      margin-top: 4px;
-      padding-left: 14px;
-      font-size: 14px;
-      color: #5b21b6;
+      letter-spacing: -0.4px;
     }
 
     /* 대표기도 순서 */
@@ -370,11 +303,6 @@
     .btn-toon {
       background: linear-gradient(135deg, #f472b6 0%, #ec4899 55%, #db2777 100%);
       box-shadow: 0 8px 18px rgba(236, 72, 153, 0.28);
-    }
-
-    .btn-home {
-      background: linear-gradient(135deg, #fb923c 0%, #f97316 55%, #ea580c 100%);
-      box-shadow: 0 8px 18px rgba(249, 115, 22, 0.28);
     }
 
     .btn-info {
@@ -701,7 +629,7 @@
       position: relative;
       width: 100%;
       border-radius: 22px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       padding: 22px 16px;
       background: linear-gradient(160deg, #e0f2fe 0%, #f3e8ff 52%, #fef9c3 100%);
       border: 2px solid #c4b5fd;
@@ -813,28 +741,17 @@
   <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
 
   <div class="container">
-    <div class="last-updated">마지막 업데이트: 2026. 12. 19. (토) 13:46</div>
+    <div class="last-updated">마지막 업데이트: 2026. 12. 26. (토) 16:31</div>
     <img src="bg.jpg" alt="배너" class="top-banner">
 
     <span class="badge">🎄 초등2부 소식 전합니다! ✨</span>
-    <a href="https://youtu.be/nTUH58J0wjA?si=b_z0WDMIvdu3nPRR" target="_blank" class="btn-talent-preview">🎁 달란트시장 미리보기 ▶</a>
 
     <div class="info-box">
-      <div class="talent-top-banner">🎉 이번 주일은 달란트 잔치를 합니다. 🎁✨</div>
-      <div class="birthday-note">🎂 12월에 태어난 선생님과 친구들, 생일을 진심으로 축하합니다.</div>
-      <ul>
-        <li>• <strong>12/20:</strong> <span>6학년 중등부 예배(담임선생님과)</span></li>
-        <li>• <strong>12/27:</strong> <span>2026년 수료식</span></li>
-        <li>
-          • <strong>성경 1독 안내:</strong> <span>성경 1독 완료한 친구들은 선생님에게 알려주세요. (신약 260장 기준으로 구약 1독 인정)</span>
-        </li>
-        <li>
-          • <strong>성탄저녁SONG 참여자 모집</strong>
-          <span class="info-sub">일시: 2026.12.24 저녁 7–9시</span>
-          <span class="info-sub">대상: 초등2부 교사, 학생 누구나</span>
-          <span class="info-sub">신청기한: 12/20(주일) 오후 5시까지</span>
-        </li>
-      </ul>
+      <div class="farewell-headline">
+        2026년 마지막 주일입니다.<br>
+        사랑하고 축복합니다.<br>
+        2027년에 새로운 모습으로 만나요!
+      </div>
     </div>
 
     <!-- 대표기도 순서 -->
@@ -848,7 +765,6 @@
       <button class="btn btn-primary" onclick="openModal('verseModal')">외울 말씀 확인</button>
       <button class="btn btn-secondary" onclick="openModal('quizModal')">복습퀴즈 확인</button>
       <button class="btn btn-toon" onclick="openModal('toonModal')">성경카툰보기</button>
-      <button class="btn btn-home" onclick="openModal('homeModal')">가정에서 이뤄지는 하나님 나라</button>
       <a id="kingdomToonBtn" href="https://vimeo.com/827276579" target="_blank" class="btn btn-info">킹덤툰 44과</a>
     </div>
 
@@ -965,7 +881,7 @@
       </div>
     </div>
 
-    <a href="https://www.youtube.com/live/rM3wuEj-C2k?si=VL4Y_YULW6bVnfel""target="_blank" class="btn btn-live">🔴 온라인 예배 (12/20)</a>
+    <a href="https://www.youtube.com/live/IrqL2RvI2iI?si=_lR9nPUOfPra7OnC" target="_blank" class="btn btn-live">🔴 온라인 예배 (12/27)</a>
 
     <footer>© 2026 yeseuly. All Rights Reserved.</footer>
   </div>
@@ -974,7 +890,7 @@
   <div id="verseModal" class="modal" onclick="closeOutside(event, 'verseModal')">
     <div class="modal-content">
       <div class="modal-header">
-        <strong>📖 외울 말씀 & 챈트 연습장</strong>
+        <strong>📖 외울 말씀 연습장</strong>
         <button class="close-btn" onclick="closeModal('verseModal')">닫기 ✕</button>
       </div>
 
@@ -983,12 +899,6 @@
           <div id="verseText" class="embedded-verse-text"></div>
           <span id="verseRef" class="embedded-verse-ref"></span>
         </div>
-      </div>
-
-      <div style="margin-bottom: 15px;">
-        <a id="chantVideoLink" href="https://vimeo.com/777285219" target="_blank" style="display: block; width: 100%; background: linear-gradient(135deg, #38bdf8, #0284c7); color: white; padding: 14px; border-radius: 15px; text-align: center; font-size: 16px; font-weight: 900; text-decoration: none;">
-          🎵 신나는 챈트 영상 보러가기 ✨
-        </a>
       </div>
 
       <div style="background: #faf5ff; padding: 20px; border-radius: 20px; border: 2px solid #e9d5ff;">
@@ -1034,18 +944,6 @@
     </div>
   </div>
 
-  <!-- 가정에서 이뤄지는 하나님 나라 모달 -->
-  <div id="homeModal" class="modal" onclick="closeOutside(event, 'homeModal')">
-    <div class="modal-content">
-      <div class="modal-header">
-        <strong>🏡 가정에서 이뤄지는 하나님 나라</strong>
-        <button class="close-btn" onclick="closeModal('homeModal')">닫기 ✕</button>
-      </div>
-      <img src="home01.PNG" alt="홈레터 1">
-      <img src="home02.PNG" alt="홈레터 2">
-    </div>
-  </div>
-
   <script>
     // 크리스마스 눈송이 생성 (모바일 배터리·성능 부담 최소화 위해 18개만 생성)
     (function createSnowflakes() {
@@ -1067,36 +965,15 @@
       }
     })();
 
-    // 외울 말씀: 전환 시각(12/13 오전 11:00) 이후 12/20 말씀으로 자동 전환
+    // 외울 말씀: 12/27 수료식 주일 (누가복음 2장 11절)
     const verseData = [
       {
-        switchAt: new Date(2026, 11, 6, 10, 0, 0, 0),
+        switchAt: new Date(2026, 11, 20, 11, 0, 0, 0),
         lines: [
-          '이에 예수께서 대답하여 이르시되',
-          '여자여 네 믿음이 크도다',
-          '네 소원대로 되리라 하시니',
-          '그 때로부터 그의 딸이 나으니라'
+          '오늘날 다윗의 동네에 너희를 위하여',
+          '구주가 나셨으니 곧 그리스도 주시니라'
         ],
-        ref: '(마태복음 15장 28절)',
-        chantUrl: 'https://vimeo.com/777285219?autoplay=1&muted=1&stream_id=Y2xpcHN8NjgwNDA3NzB8aWQ6ZGVzY3xbXQ%3D%3D'
-      },
-      {
-        switchAt: new Date(2026, 11, 6, 10, 0, 0, 0),
-        lines: [
-          '이 때부터 예수께서 비로소 전파하여 이르시되',
-          '회개하라 천국이 가까이 왔느니라 하시더라'
-        ],
-        ref: '(마태복음 4장 17절)',
-        chantUrl: 'https://vimeo.com/777285511'
-      },
-      {
-        switchAt: new Date(2026, 11, 13, 11, 0, 0, 0),
-        lines: [
-          '내가 진실로 너희에게 이르노니 누구든지 하나님의 나라를',
-          '어린 아이와 같이 받들지 않는 자는 결단코 그 곳에 들어가지 못하리라 하시고'
-        ],
-        ref: '(마가복음 10장 15절)',
-        chantUrl: 'https://vimeo.com/777285511'
+        ref: '(누가복음 2장 11절 말씀)'
       }
     ];
 
@@ -1116,13 +993,11 @@
     function renderVerseModal() {
       const textEl = document.getElementById('verseText');
       const refEl = document.getElementById('verseRef');
-      const linkEl = document.getElementById('chantVideoLink');
-      if (!textEl || !refEl || !linkEl) return;
+      if (!textEl || !refEl) return;
 
       const active = getActiveVerse();
       textEl.innerHTML = active.lines.join('<br>');
       refEl.textContent = active.ref;
-      linkEl.href = active.chantUrl;
     }
 
     renderVerseModal();
